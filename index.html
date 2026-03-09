@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Một cuộc gặp gỡ</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+font-family:sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+text-align:center;
+}
+
+#game{
+max-width:620px;
+padding:30px;
+}
+
+button{
+padding:10px 22px;
+margin:8px;
+border:none;
+border-radius:20px;
+background:#ff6b81;
+color:white;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+input{
+padding:10px;
+margin-top:15px;
+border-radius:10px;
+border:none;
+width:70%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<h2 id="text">
+Hy vọng bạn sẽ tận hưởng trò chơi này
+</h2>
+
+<div id="choices">
+<button onclick="start()">Bắt đầu</button>
+</div>
+
+</div>
+
+<!-- NHẠC NỀN -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3">
+</audio>
+
+<script>
+
+/* bật nhạc khi người chơi bấm lần đầu */
+document.body.addEventListener("click",()=>{
+document.getElementById("music").play()
+},{once:true})
+
+function start(){
+
+text("Một ngày nọ bạn gặp một người khá thú vị\nBạn sẽ...")
+
+choices(
+["Nói chuyện với họ",talk],
+["Chỉ chào rồi đi",leave],
+["Quan sát họ trước",observe]
+)
+
+}
+
+function talk(){
+
+text("Cuộc nói chuyện bắt đầu khá tự nhiên.")
+
+choices(
+["Hỏi họ về công việc",job],
+["Hỏi họ về sở thích",hobby],
+["Cho họ hỏi bạn",puzzle2]
+)
+
+}
+
+function leave(){
+
+text("Bạn rời đi\n\nNhưng vài ngày sau vẫn nhớ về họ.")
+
+choices(
+["Quay lại nói chuyện tiếp với họ",talk],
+["Gặp người khác và quên họ",bad]
+)
+
+}
+
+function observe(){
+
+text("Bạn quan sát một lúc rồi quyết định lại gần.")
+
+choices(
+["Bạn bắt chuyện",talk],
+["Cho họ hỏi bạn",puzzle1]
+)
+
+}
+
+function job(){
+
+text("Hai người nói chuyện về công việc khá lâu\nBạn được biết họ hiện tại đang là sinh viên\nBạn sẽ rủ họ...")
+
+choices(
+["Đi ăn",coffee],
+["Đi dạo",walk],
+["Cho họ hỏi bạn",puzzle1]
+)
+
+}
+
+function hobby(){
+
+text("Bạn phát hiện hai người có vài sở thích giống nhau nhưng cũng có nhiều điểm khác nhau\nBạn quyết định...")
+
+choices(
+["Tiếp tục nói chuyện tìm hiểu",coffee],
+["Giữ khoảng cách",distance],
+["Thử thách một chút",puzzle2]
+)
+
+}
+
+function coffee(){
+
+text("Cuộc trò chuyện trở nên thoải mái hơn\nBạn sẽ...")
+
+choices(
+["Hỏi họ về tương lai",future],
+["Đùa một chút",joke],
+["Im lặng tận hưởng",silence]
+)
+
+}
+
+function walk(){
+
+text("Hai người đi dạo khá lâu\nBạn mở lời trước...")
+
+choices(
+["Nói về cảm xúc",emotion],
+["Nói về kỷ niệm",memory],
+["Thử một câu đố",puzzle1]
+)
+
+}
+
+function silence(){
+
+text("Bạn nhận ra đôi khi không nói gì cũng thấy dễ chịu\nCuối buổi hẹn, bạn quyết định...")
+
+choices(
+["Tiếp tục gặp nhau",future],
+["Chỉ làm bạn",friend]
+)
+
+}
+
+function joke(){
+
+text("Bạn pha trò và cả hai cười khá nhiều\nCuối buổi hẹn, bạn quyết định...")
+
+choices(
+["Hẹn đi ăn",date],
+["Tiếp tục trò chuyện",future]
+)
+
+}
+
+function emotion(){
+
+text("Hai người nói về cảm xúc và sự kết nối\nCuối buổi hẹn, bạn quyết định...")
+
+choices(
+["Hẹn đi ăn",date],
+["Cứ để mọi thứ tự nhiên",future]
+)
+
+}
+
+function memory(){
+
+text("Bạn kể về những mối tình bạn đã trải qua và họ cũng vậy\nCuối buổi hẹn, bạn quyết định...")
+
+choices(
+["Cho họ thử thách bạn",puzzle1],
+["Chuyển chủ đề",future]
+)
+
+}
+
+function future(){
+
+text("Bạn tự hỏi mối quan hệ này sẽ đi về đâu.")
+
+choices(
+["Thử một buổi hẹn tiếp theo",date],
+["Cứ tiếp tục tìm hiểu thêm một thời gian",good],
+["Có lẽ chỉ nên làm bạn",friend]
+)
+
+}
+
+function distance(){
+
+text("Bạn giữ khoảng cách.")
+
+choices(
+["Rời đi",bad],
+["Ở lại nói chuyện thêm",future]
+)
+
+}
+
+function date(){
+
+text("Bạn có đồng ý buổi hẹn tiếp theo với họ?")
+
+choices(
+["Đồng ý",dateEnding],
+["Suy nghĩ thêm",good]
+)
+
+}
+
+function friend(){
+
+text("Có lẽ hai người hợp làm bạn hơn.")
+
+restart()
+
+}
+
+function good(){
+
+text("Có lẽ hai người nên tiếp tục tìm hiểu nhau thêm.")
+
+restart()
+
+}
+
+function bad(){
+
+text("Có lẽ hai người không nên tiếp tục.")
+
+restart()
+
+}
+
+function dateEnding(){
+
+text("Hẹn gặp nhau tại\nNhà hàng Le Jardin\nNgày 18/04/2026\nLúc 18 giờ tối")
+
+restart()
+
+}
+
+/* PUZZLE 1 */
+
+function puzzle1(){
+
+document.getElementById("text").innerText =
+"Cuộc gặp đầu tiên của 2 người là ở đâu?"
+
+document.getElementById("choices").innerHTML =
+'<input id="ans"><br><button onclick="check1()">Trả lời</button>'
+
+}
+
+function check1(){
+
+let a=document.getElementById("ans").value
+
+if(a.includes("Thị")){
+future()
+}else{
+text("Sai rồi")
+choices(["Thử lại",puzzle1])
+}
+
+}
+
+
+/* PUZZLE 2 */
+
+function puzzle2(){
+
+document.getElementById("text").innerText =
+"Câu hỏi đầu tiên Như hỏi bạn là gì?"
+
+document.getElementById("choices").innerHTML =
+'<input id="ans2"><br><button onclick="check2()">Trả lời</button>'
+
+}
+
+function check2(){
+
+let a=document.getElementById("ans2").value
+
+if(a.includes("an toàn")){
+future()
+}else{
+text("Sai rồi")
+choices(["Thử lại",puzzle2])
+}
+
+}
+
+
+/* ENGINE */
+
+function text(t){
+document.getElementById("text").innerText=t
+}
+
+function choices(...arr){
+
+let html=""
+
+arr.forEach(c=>{
+html+=`<button onclick="${c[1].name}()">${c[0]}</button>`
+})
+
+document.getElementById("choices").innerHTML=html
+
+}
+
+function restart(){
+
+document.getElementById("choices").innerHTML=
+`<button onclick="location.reload()">Chơi lại</button>`
+
+}
+
+</script>
+
+</body>
+</html>
